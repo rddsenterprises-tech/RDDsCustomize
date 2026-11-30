@@ -17,7 +17,7 @@ const pages = {
 
 export default function SEO({ path = window.location.pathname, title, description, structuredData }) {
   useEffect(() => {
-    const cleanPath = path.replace(/\\/$/, '') || '/';
+    const cleanPath = path.endsWith('/') && path !== '/' ? path.slice(0, -1) : (path || '/');
     const defaults = pages[cleanPath] || ['RDDS Customized | Personalized Gifts & Custom Décor', 'Personalized gifts, custom neon signs and décor made around your ideas. Delivery across Pakistan.'];
     const pageTitle = title || defaults[0];
     const pageDescription = description || defaults[1];
