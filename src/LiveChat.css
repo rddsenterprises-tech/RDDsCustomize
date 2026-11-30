@@ -22,3 +22,5 @@
 .live-chat-foot{text-align:center;padding:7px;font-size:9px;color:#8b9bae;background:#fff}
 .chat-spin{animation:chatspin 1s linear infinite}@keyframes chatspin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.live-chat-root{right:14px;bottom:14px}.live-chat-panel{height:min(520px,calc(100vh - 85px))}}
+
+.live-chat-identity-label{display:block;margin-top:4px;font-size:9px;color:#60758a;overflow-wrap:anywhere}
