@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { MessageCircle, X, Send, Headset, LoaderCircle } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
 import { supabase } from './lib/supabase';
@@ -159,7 +160,8 @@ export default function LiveChat() {
     setBusy(false);
   };
 
-  return <div className="live-chat-root">
+  // Keep the fixed launcher outside the inverted storefront shell so it stays viewport-pinned.
+  return createPortal(<div className="live-chat-root">
     {open&&<section className="live-chat-panel" aria-label="Customer support chat">
       <header className="live-chat-head"><span className="live-chat-avatar"><Headset size={19}/></span><div><b>RDDS Customer Care</b><small><i/> Live support</small></div><button onClick={()=>setOpen(false)} aria-label="Close chat"><X size={19}/></button></header>
       <div className="live-chat-status">{status}</div>
@@ -172,5 +174,5 @@ export default function LiveChat() {
       <div className="live-chat-foot">Private conversation · RDDS Customized</div>
     </section>}
     <button className={'live-chat-launch '+(open?'is-open':'')} onClick={()=>setOpen(v=>!v)} aria-label={open?'Close support chat':'Chat with us'}>{open?<X size={23}/>:<><MessageCircle size={22}/><span>Chat with us</span></>}</button>
-  </div>;
+  </div>, document.body);
 }
