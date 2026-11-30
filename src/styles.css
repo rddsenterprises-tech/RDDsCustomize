@@ -212,3 +212,9 @@
 .customer-order-foot button{border-color:#77404a;background:#2a171b;color:#ffb5bd}
 .customer-order-foot button:disabled{opacity:.6;cursor:wait}
 @media(max-width:720px){.customer-account-panel{padding:20px}.customer-auth-content{margin:38px auto}.category-header-actions{gap:12px}.category-account-button svg{width:19px}}
+
+
+/* RDDS Customized light/dark swap: white surfaces, black text; retain blue accents and original product photography. */
+body{background:#fff!important}
+.site-shell{filter:invert(1) hue-rotate(180deg)}
+.site-shell img,.site-shell video,.site-shell canvas{filter:invert(1) hue-rotate(180deg)}
