@@ -25,7 +25,7 @@ export default function LiveChat() {
   const [draft,setDraft]=useState('');
   const [busy,setBusy]=useState(false);
   const [status,setStatus]=useState('Connecting to support…');
-  const [customerLabel,setCustomerLabel]=useState('Guest visitor');
+  const [customerLabel,setCustomerLabel]=useState('Guest customer');
   const endRef=useRef(null);
 
   useEffect(()=>{
@@ -36,8 +36,8 @@ export default function LiveChat() {
       if(!alive||!active)return;
       setSession(active);
       const isGuest=Boolean(active.user.is_anonymous);
-      const customerName=active.user.user_metadata?.full_name || active.user.user_metadata?.name || (active.user.email ? active.user.email.split('@')[0] : 'Guest visitor');
-      setCustomerLabel(isGuest ? 'Guest visitor' : `${customerName}${active.user.email ? ' · '+active.user.email : ''}`);
+      const customerName=active.user.user_metadata?.full_name || active.user.user_metadata?.name || (active.user.email ? active.user.email.split('@')[0] : 'Guest customer');
+      setCustomerLabel(isGuest ? 'Guest customer' : `${customerName}${active.user.email ? ' · '+active.user.email : ''}`);
       const {data,error}=await chatClient.from('chat_conversations')
         .select('*').eq('customer_id',active.user.id).eq('status','open')
         .order('last_message_at',{ascending:false}).limit(1).maybeSingle();
@@ -66,16 +66,12 @@ export default function LiveChat() {
       }
 
       // Admins and signed-out visitors use a separate anonymous chat identity.
-      const {data:{session:stored}}=await chatClient.auth.getSession();
-      let active=stored;
-      if(active?.user?.app_metadata?.app_role==='admin') active=null;
-      if(!active){
-        await chatClient.auth.signOut();
-        const {data,error}=await chatClient.auth.signInAnonymously();
-        if(error){if(alive)setStatus('Guest chat login failed: '+error.message);return;}
-        active=data.session;
-      }
-      await loadCustomerConversation(active);
+      // Always start a fresh anonymous identity after sign-out/admin state.
+      // This prevents a previously signed-in customer's chat identity being reused.
+      await chatClient.auth.signOut();
+      const {data,error}=await chatClient.auth.signInAnonymously();
+      if(error){if(alive)setStatus('Guest chat login failed: '+error.message);return;}
+      await loadCustomerConversation(data.session);
     };
 
     const authSubscription=supabase?.auth.onAuthStateChange((_event,nextSession)=>{
@@ -146,7 +142,7 @@ export default function LiveChat() {
     if(!activeConversation){
       const {data,error}=await chatClient.from('chat_conversations').insert({
         customer_id:activeSession.user.id,
-        customer_name:activeSession.user.is_anonymous ? 'Guest visitor' : (activeSession.user.user_metadata?.full_name || activeSession.user.user_metadata?.name || activeSession.user.email?.split('@')[0] || 'Customer'),
+        customer_name:activeSession.user.is_anonymous ? 'Guest customer' : (activeSession.user.user_metadata?.full_name || activeSession.user.user_metadata?.name || activeSession.user.email?.split('@')[0] || 'Customer'),
         customer_email:activeSession.user.email || null,
         last_message:message
       }).select('*').single();
