@@ -25,6 +25,7 @@ export default function LiveChat() {
   const [draft,setDraft]=useState('');
   const [busy,setBusy]=useState(false);
   const [status,setStatus]=useState('Connecting to support…');
+  const [customerLabel,setCustomerLabel]=useState('Guest visitor');
   const endRef=useRef(null);
 
   useEffect(()=>{
@@ -34,17 +35,26 @@ export default function LiveChat() {
     const loadCustomerConversation=async active=>{
       if(!alive||!active)return;
       setSession(active);
+      const isGuest=Boolean(active.user.is_anonymous);
+      const customerName=active.user.user_metadata?.full_name || active.user.user_metadata?.name || (active.user.email ? active.user.email.split('@')[0] : 'Guest visitor');
+      setCustomerLabel(isGuest ? 'Guest visitor' : `${customerName}${active.user.email ? ' · '+active.user.email : ''}`);
       const {data,error}=await chatClient.from('chat_conversations')
         .select('*').eq('customer_id',active.user.id).eq('status','open')
         .order('last_message_at',{ascending:false}).limit(1).maybeSingle();
       if(!alive)return;
       if(error){setStatus('Could not load support chat: '+error.message);return;}
       setConversation(data||null);
+      if(data && !isGuest){
+        const {error:profileError}=await chatClient.from('chat_conversations').update({customer_name:customerName,customer_email:active.user.email||null}).eq('id',data.id);
+        if(profileError){setStatus('Chat connected, but profile details could not sync.');return;}
+      }
       setStatus(data?'We usually reply as soon as possible.':'Send us a message to start a conversation.');
     };
 
     const activateChat=async accountSession=>{
       // A signed-in customer uses their actual account identity. Never copy an admin session.
+      setConversation(null);
+      setMessages([]);
       if(accountSession?.user && accountSession.user.app_metadata?.app_role!=='admin'){
         const {data,error}=await chatClient.auth.setSession({
           access_token:accountSession.access_token,
@@ -136,7 +146,7 @@ export default function LiveChat() {
     if(!activeConversation){
       const {data,error}=await chatClient.from('chat_conversations').insert({
         customer_id:activeSession.user.id,
-        customer_name:activeSession.user.user_metadata?.full_name || activeSession.user.user_metadata?.name || 'Website visitor',
+        customer_name:activeSession.user.is_anonymous ? 'Guest visitor' : (activeSession.user.user_metadata?.full_name || activeSession.user.user_metadata?.name || activeSession.user.email?.split('@')[0] || 'Customer'),
         customer_email:activeSession.user.email || null,
         last_message:message
       }).select('*').single();
@@ -164,7 +174,7 @@ export default function LiveChat() {
   return createPortal(<div className="live-chat-root">
     {open&&<section className="live-chat-panel" aria-label="Customer support chat">
       <header className="live-chat-head"><span className="live-chat-avatar"><Headset size={19}/></span><div><b>RDDS Customer Care</b><small><i/> Live support</small></div><button onClick={()=>setOpen(false)} aria-label="Close chat"><X size={19}/></button></header>
-      <div className="live-chat-status">{status}</div>
+      <div className="live-chat-status">{status}<small className="live-chat-identity-label">{session?.user?.is_anonymous ? 'Guest chat' : 'Signed in: '+customerLabel}</small></div>
       <div className="live-chat-messages">
         {messages.length===0&&<div className="live-chat-welcome"><Headset size={25}/><b>How can we help?</b><span>Ask about products, custom designs, orders or delivery.</span></div>}
         {messages.map(m=><div key={m.id} className={'live-chat-bubble '+(m.sender_role==='customer'?'mine':'theirs')}><span>{m.message}</span><small>{new Date(m.created_at).toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'})}</small></div>)}
