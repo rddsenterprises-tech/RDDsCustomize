@@ -5,6 +5,7 @@ import ProductDetail from './ProductDetail';
 import CustomerAccount from './CustomerAccount';
 import LiveChat from './LiveChat';
 import { UserRound } from 'lucide-react';
+import SEO from './SEO';
 
 const fallback = [];
 const money = n => `Rs. ${Number(n).toLocaleString('en-PK')}`;
@@ -71,7 +72,7 @@ export default function CategoryPage({category}) {
     setCheckout(false);
     setNotice(`Order ${data.order_number} saved successfully.`);
   };
-  return <div className="site-shell category-page">
+  return <><SEO path={category.slug === 'shop' ? '/shop' : `/${category.slug}`} /><div className="site-shell category-page">
     <div className="announcement">PERSONALIZED WITH LOVE · DELIVERY ACROSS PAKISTAN</div>
     <header className="header"><a className="brand" href="/"><span className="brand-mark">✧</span><span><b>RDDS</b><em>Customized</em><small>Imagine it... We Customize it!</small></span></a><nav className="nav category-nav"><a href="/">Home</a><a href="/shop">All Categories</a><a href="/design-your-own">Design Your Own</a></nav><div className="category-header-actions"><button type="button" className="category-account-button" onClick={()=>setAccountOpen(true)} aria-label="Customer account"><UserRound/></button><a className="cart-button category-cart" href="#category-products"><ShoppingBag/> <span>{cart.length}</span></a></div></header>
     <main>
@@ -94,5 +95,5 @@ export default function CategoryPage({category}) {
       <p className="checkout-disclaimer">Karachi delivery: Rs. 300 · Outside Karachi: Rs. 500. Total includes delivery charges.</p><div className="payment-choice"><p className="eyebrow">PAYMENT METHOD</p><label className="payment-option"><input type="radio" name="payment" checked={customer.payment==='cod'} onChange={()=>setCustomer({...customer,payment:'cod'})}/><span><b>Cash on Delivery</b></span></label><p className="checkout-disclaimer">Online payment gateway will be available soon. Cash on Delivery is currently the only active method.</p></div>
       <button className="btn btn-gold full" disabled={saving}>{saving?'Saving order…':'Place order & get receipt'}</button></form></div>}
     <LiveChat />
-  </div>;
+  </div></>;
 }
