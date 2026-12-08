@@ -114,7 +114,9 @@ create policy "Public can submit contact messages" on public.contact_messages
 for insert to anon with check (status = 'New');
 drop policy if exists "Signed-in admins can view contact messages" on public.contact_messages;
 create policy "Signed-in admins can view contact messages" on public.contact_messages
-for select to authenticated using (true);
+for select to authenticated using ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin');
 drop policy if exists "Signed-in admins can update contact messages" on public.contact_messages;
 create policy "Signed-in admins can update contact messages" on public.contact_messages
-for update to authenticated using (true) with check (true);
+for update to authenticated
+using ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin')
+with check ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin');
