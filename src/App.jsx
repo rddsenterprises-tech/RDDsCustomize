@@ -56,6 +56,31 @@ function StoreHome() {
   const [placingOrder, setPlacingOrder] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
   const [customer, setCustomer] = useState({name:'',phone:'',email:'',city:'',address:'',note:'',payment:'cod'});
+  const [contactForm, setContactForm] = useState({name:'',email:'',phone:'',subject:'',message:'',website:''});
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactFeedback, setContactFeedback] = useState({type:'',text:''});
+  const updateContact = (field,value) => setContactForm(old => ({...old,[field]:value}));
+  const submitContact = async event => {
+    event.preventDefault();
+    if (contactForm.website) return;
+    if (!supabase || !isSupabaseConfigured) {
+      setContactFeedback({type:'error',text:'Message service is temporarily unavailable. Please try again later.'});
+      return;
+    }
+    setContactSubmitting(true);
+    setContactFeedback({type:'',text:''});
+    const {error} = await supabase.from('contact_messages').insert({
+      name:contactForm.name.trim(), email:contactForm.email.trim(), phone:contactForm.phone.trim() || null,
+      subject:contactForm.subject.trim(), message:contactForm.message.trim(), status:'New'
+    });
+    setContactSubmitting(false);
+    if (error) {
+      setContactFeedback({type:'error',text:'Your message could not be sent. Please try again.'});
+      return;
+    }
+    setContactForm({name:'',email:'',phone:'',subject:'',message:'',website:''});
+    setContactFeedback({type:'success',text:'Thank you! Your message has been sent. Our team will get back to you.'});
+  };
   const visibleProducts = useMemo(() => catalogProducts.filter(p =>
     (activeCategory === 'All' || p.category === activeCategory) &&
     p.name.toLowerCase().includes(query.toLowerCase())
@@ -157,7 +182,20 @@ function StoreHome() {
       </>}
     </main>
 
-    {currentPage === '/contact' && <section className="section contact-page"><div className="center-heading"><p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p><h1>Let’s create something <span>special.</span></h1><p>Share your idea or ask us anything about custom products and delivery.</p></div><div className="contact-actions"><a className="btn btn-blue" href="https://wa.me/?text=Hi%20RDDS%20Customized%2C%20I%20have%20an%20inquiry.">Chat on WhatsApp <ArrowUpRight size={17}/></a><a className="text-link" href="mailto:hello@rddscustomized.com">hello@rddscustomized.com</a></div></section>}
+    {currentPage === '/contact' && <section className="section contact-page"><div className="center-heading"><p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p><h1>Let’s create something <span>special.</span></h1><p>Share your idea or ask us anything about custom products and delivery.</p></div>
+      <div className="contact-layout"><form className="contact-form" onSubmit={submitContact}>
+        <div className="contact-form-grid">
+          <label>Full name<input required minLength="2" maxLength="100" autoComplete="name" value={contactForm.name} onChange={e=>updateContact('name',e.target.value)} placeholder="Your name"/></label>
+          <label>Email address<input required type="email" maxLength="254" autoComplete="email" value={contactForm.email} onChange={e=>updateContact('email',e.target.value)} placeholder="you@example.com"/></label>
+          <label>Phone / WhatsApp <span className="contact-optional">(optional)</span><input type="tel" maxLength="30" autoComplete="tel" value={contactForm.phone} onChange={e=>updateContact('phone',e.target.value)} placeholder="03XX XXXXXXX"/></label>
+          <label>Subject<input required minLength="2" maxLength="120" value={contactForm.subject} onChange={e=>updateContact('subject',e.target.value)} placeholder="How can we help?"/></label>
+        </div>
+        <label>Your message<textarea required minLength="10" maxLength="3000" rows="6" value={contactForm.message} onChange={e=>updateContact('message',e.target.value)} placeholder="Tell us about your question or custom idea..."/></label>
+        <label className="contact-honeypot" aria-hidden="true">Website<input tabIndex="-1" autoComplete="off" value={contactForm.website} onChange={e=>updateContact('website',e.target.value)}/></label>
+        {contactFeedback.text && <p className={`contact-feedback ${contactFeedback.type}`} role="status">{contactFeedback.text}</p>}
+        <button className="btn btn-blue full" type="submit" disabled={contactSubmitting}>{contactSubmitting?'Sending message…':'Send message'} <ArrowUpRight size={17}/></button>
+        <small className="contact-privacy-note">Your details are used only to respond to your inquiry.</small>
+      </form><aside className="contact-side"><h3>Prefer a quick chat?</h3><p>Talk to us about your custom design, order or delivery question.</p><a className="btn btn-gold" href="https://wa.me/?text=Hi%20RDDS%20Customized%2C%20I%20have%20an%20inquiry.">Chat on WhatsApp <ArrowUpRight size={17}/></a></aside></div></section>}
     {currentPage !== '/contact' && <footer id="contact"><div className="footer-main"><a className="brand" href="#"><span className="brand-mark">✧</span><span><b>RDDS</b><em>Customized</em><small>Imagine it... We Customize it!</small></span></a><p>Little details. Big feelings.<br/>Made personal, just for you.</p><div className="footer-links"><a href="/shop">Shop</a><a href="#hero-customizer">Design Your Own</a><a href="#about">Our Process</a><a href="mailto:hello@rddscustomized.com">Email Us</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RDDS Customized. All rights reserved.</span><span>Crafted around your imagination ✦</span></div></footer>}
 
     {toast && <div className="toast">{toast}</div>}
