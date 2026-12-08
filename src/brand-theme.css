@@ -1,0 +1,68 @@
+/* RDDS Customized — black marble & champagne-gold brand system */
+:root{
+ --ice-blue:#d9b96e; --gold:#d9b96e; --gold-bright:#f2d895;
+ --gold-deep:#9c7837; --ink:#08090b; --panel:#111214; --line:#3c3324;
+ --muted:#b8b1a3;
+}
+html{scroll-behavior:smooth;background:#08090b}
+body{background:#08090b!important;color:#f5f1e8!important}
+.site-shell{filter:none!important;background:#08090b!important;color:#f5f1e8!important}
+.site-shell img,.site-shell video,.site-shell canvas{filter:none!important}
+.site-shell main,.site-shell footer{background:transparent;color:#f5f1e8}
+.announcement{background:#c7a65e!important;color:#100e09!important;letter-spacing:2px;font-weight:800}
+.header{background:rgba(7,8,10,.94)!important;border-bottom:1px solid #8e713b!important;backdrop-filter:blur(18px)}
+.brand{color:#f3e2b5!important}
+.brand-mark{color:#e4c47d!important;border-color:#b18b46!important}
+.brand b,.brand em{color:#e6c985!important}
+.nav a,.header-actions button,.search{color:#e7dfcf!important}
+.nav a:hover,.nav a.active{color:#f0cf82!important}
+.nav-menu{background:#111214!important;border:1px solid #6e562d!important}
+.nav-menu a:hover{background:#2a2418!important}
+.search{border-color:#65502b!important;background:#111214!important}
+.search input{color:#fff!important}
+.hero{background:radial-gradient(ellipse at 78% 20%,#332719 0,transparent 45%),linear-gradient(135deg,#08090b,#151310 58%,#08090b)!important;border-bottom:1px solid #4e3d22}
+.hero:before{opacity:.35}
+.eyebrow{color:#d7b96f!important}
+.hero h1,.section h2,.center-heading h1,.center-heading h2,.builder-heading h3{color:#f4efe4!important}
+.hero h1 span,.section h2 span,.center-heading h1 span,.center-heading h2 span,.builder-heading h3 span{color:#dfbf78!important}
+.hero-desc,.section p,.muted,.text-link{color:#c3bbaa}
+.btn,.btn-blue,.btn-gold,.detail-add,.detail-checkout{background:linear-gradient(135deg,#f1d995,#b58b42)!important;color:#15110a!important;border:1px solid #f0d38e!important;box-shadow:0 8px 24px #c49a4825}
+.btn:hover,.btn-blue:hover,.btn-gold:hover,.detail-add:hover,.detail-checkout:hover{filter:brightness(1.08)}
+.text-link,.view-link,.product-info p,.detail-price{color:#e0c17b!important}
+.hero-customizer,.builder-fields,.builder-preview,.category-card,.product-card,.contact-form,.contact-side,.detail-cart-panel{
+ background:linear-gradient(145deg,#171717,#0b0b0c)!important;border-color:#574629!important;color:#f4eee2!important
+}
+.builder-top,.builder-heading,.product-info,.section-heading{border-color:#4a3a20!important}
+.builder-live,.builder-step,.preview-caption,.builder-note,.product-info small{color:#d0b575!important}
+.builder-preview{background:radial-gradient(ellipse at 50% 45%,#3a2c18,#111)!important}
+.builder-fields label,.contact-form label{color:#e9dfca!important}
+.builder-fields input,.builder-fields select,.builder-fields textarea,.contact-form input,.contact-form textarea{
+ background:#090a0b!important;border:1px solid #65502b!important;color:#f8f3e9!important
+}
+.builder-fields input:focus,.builder-fields select:focus,.builder-fields textarea:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:#e3c77f!important;box-shadow:0 0 0 3px #d9b96e20!important}
+.name-style-tabs button,.detail-quantity{background:#151515!important;border-color:#594629!important;color:#ead9b2!important}
+.name-style-tabs button.active{background:#d9b96e!important;color:#15110a!important}
+.category-card{box-shadow:0 12px 35px #0008}
+.category-card b,.product-info h3,.category-card small{color:#eee5d3!important}
+.category-arrow,.category-icon{color:#d9b96e!important}
+.product-visual{background:radial-gradient(ellipse at 50% 40%,#332719,#101010)!important}
+.quick-add,.add-button{background:#d9b96e!important;color:#15110a!important;border-color:#d9b96e!important}
+.trust-strip{background:#111!important;border-block:1px solid #4c3a20!important}
+.trust-strip div{color:#e7d7b5!important}
+.trust-strip svg{color:#d9b96e!important}
+footer,.footer-main,.footer-bottom{background:#08090b!important;color:#e8dfcd!important;border-color:#49391f!important}
+footer a,footer p,footer small{color:#c5b99f!important}
+.contact-form,.contact-side{box-shadow:0 18px 48px #0008}
+.contact-side h3{color:#f1dfb8!important}
+.contact-side p{color:#c1b69e!important}
+.contact-feedback.success{background:#18291d!important;border-color:#526f43!important;color:#c6e4b5!important}
+.contact-feedback.error{background:#321a18!important;border-color:#74443a!important}
+.product-detail-top,.product-detail-image,.product-detail-thumbs button,.detail-cart-panel{border-color:#5b4727!important}
+.product-detail-image{background:radial-gradient(ellipse at 50% 42%,#332719 0,#17130d 48%,#08090b 100%)!important}
+.product-detail-copy h1,.detail-cart-heading h2{color:#f2e8d3!important}
+.detail-tag{border-color:#a98a4e!important;background:#15110bd9!important;color:#e8cf91!important}
+.detail-benefits svg,.product-back{color:#dfc17b!important}
+.detail-cart-heading{border-color:#594629!important}
+.detail-cart-heading>span{background:#3a2d19!important;color:#e8ce91!important}
+.detail-cart-total b{color:#e2c47e!important}
+@media(max-width:720px){.header{background:#08090bf2!important}.nav{background:#0d0d0e!important}.nav a{color:#f0e5ce!important}}
