@@ -93,3 +93,28 @@ drop policy if exists "Admins can update product images" on storage.objects;
 create policy "Admins can update product images" on storage.objects for update to authenticated using (bucket_id='product-images') with check (bucket_id='product-images');
 drop policy if exists "Admins can delete product images" on storage.objects;
 create policy "Admins can delete product images" on storage.objects for delete to authenticated using (bucket_id='product-images');
+
+-- Customer contact form submissions.
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(trim(name)) between 2 and 100),
+  email text not null check (char_length(trim(email)) <= 254),
+  phone text,
+  subject text not null check (char_length(trim(subject)) between 2 and 120),
+  message text not null check (char_length(trim(message)) between 10 and 3000),
+  status text not null default 'New' check (status in ('New','Read','Replied')),
+  created_at timestamptz not null default now()
+);
+alter table public.contact_messages enable row level security;
+revoke all on public.contact_messages from anon, authenticated;
+grant insert on public.contact_messages to anon;
+grant select, update on public.contact_messages to authenticated;
+drop policy if exists "Public can submit contact messages" on public.contact_messages;
+create policy "Public can submit contact messages" on public.contact_messages
+for insert to anon with check (status = 'New');
+drop policy if exists "Signed-in admins can view contact messages" on public.contact_messages;
+create policy "Signed-in admins can view contact messages" on public.contact_messages
+for select to authenticated using (true);
+drop policy if exists "Signed-in admins can update contact messages" on public.contact_messages;
+create policy "Signed-in admins can update contact messages" on public.contact_messages
+for update to authenticated using (true) with check (true);
