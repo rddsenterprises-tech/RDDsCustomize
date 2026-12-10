@@ -70,3 +70,9 @@ footer a,footer p,footer small{color:#c5b99f!important}
 .category-page .category-hero{padding-top:36px}
 .category-page .category-hero>a{color:#e3c47d}
 @media(max-width:720px){.category-page .category-hero{padding-top:28px}}
+
+/* Premium RDDS Customized vector identity */
+.brand{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand-logo{display:block;width:clamp(164px,18vw,218px);height:auto;max-height:58px;object-fit:contain}
+.category-page .brand-logo{width:clamp(164px,18vw,218px)}
+@media(max-width:720px){.brand-logo,.category-page .brand-logo{width:156px;max-height:48px}}
