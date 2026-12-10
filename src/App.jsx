@@ -22,7 +22,7 @@ const lightColors = { 'Ice Blue':'#bfefff', Blue:'#42a5ff', Pink:'#ff70c8', Purp
 
 function App() {
   const path = window.location.pathname.replace(/\/$/, '');
-  const pageCategory = path === '/shop' ? {name:'All Products',sub:'Browse every collection',icon:'🛍️',slug:'shop'} : categories.find(c => c.slug === path.slice(1));
+  const pageCategory = (path === '' || path === '/shop') ? {name:'All Products',sub:'Browse every collection',icon:'🛍️',slug:'shop'} : categories.find(c => c.slug === path.slice(1));
   return <><SEO path={path || '/'} /><VisitorTracker />{pageCategory ? <CategoryPage category={pageCategory} /> : <StoreHome />}</>;
 }
 
