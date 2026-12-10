@@ -132,7 +132,7 @@ function StoreHome() {
   return <div className="site-shell">
     <div className="announcement">PERSONALIZED WITH LOVE · DELIVERY ACROSS PAKISTAN</div>
     <header className="header">
-      <a className="brand" href="/shop" aria-label="RDDS Customized home"><span className="brand-mark">✧</span><span><b>RDDS</b><em>Customized</em><small>Imagine it... We Customize it!</small></span></a>
+      <a className="brand" href="/" aria-label="RDDS Customized home"><img className="brand-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/></a>
       <button className="mobile-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-label="Toggle menu"><Menu /></button>
       <nav className={mobileMenu ? 'nav open' : 'nav'}>
         <a className={currentPage === '/shop' || currentPage === '/' ? 'active' : ''} href="/shop">Home</a><div className="nav-dropdown"><a href="/shop">Shop <ChevronDown size={13}/></a><div className="nav-menu">{categories.map(c => <a key={c.slug} href={`/${c.slug}`}>{c.name}</a>)}</div></div>
@@ -196,7 +196,7 @@ function StoreHome() {
         <button className="btn btn-blue full" type="submit" disabled={contactSubmitting}>{contactSubmitting?'Sending message…':'Send message'} <ArrowUpRight size={17}/></button>
         <small className="contact-privacy-note">Your details are used only to respond to your inquiry.</small>
       </form><aside className="contact-side"><h3>Prefer a quick chat?</h3><p>Talk to us about your custom design, order or delivery question.</p><a className="btn btn-gold" href="https://wa.me/?text=Hi%20RDDS%20Customized%2C%20I%20have%20an%20inquiry.">Chat on WhatsApp <ArrowUpRight size={17}/></a></aside></div></section>}
-    {currentPage !== '/contact' && <footer id="contact"><div className="footer-main"><a className="brand" href="/shop" aria-label="RDDS Customized home"><span className="brand-mark">✧</span><span><b>RDDS</b><em>Customized</em><small>Imagine it... We Customize it!</small></span></a><p>Little details. Big feelings.<br/>Made personal, just for you.</p><div className="footer-links"><a href="/shop">Home</a><a href="#hero-customizer">Design Your Own</a><a href="#about">Our Process</a><a href="mailto:hello@rddscustomized.com">Email Us</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RDDS Customized. All rights reserved.</span><span>Crafted around your imagination ✦</span></div></footer>}
+    {currentPage !== '/contact' && <footer id="contact"><div className="footer-main"><a className="brand" href="/" aria-label="RDDS Customized home"><img className="brand-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/></a><p>Little details. Big feelings.<br/>Made personal, just for you.</p><div className="footer-links"><a href="/shop">Home</a><a href="#hero-customizer">Design Your Own</a><a href="#about">Our Process</a><a href="mailto:hello@rddscustomized.com">Email Us</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RDDS Customized. All rights reserved.</span><span>Crafted around your imagination ✦</span></div></footer>}
 
     {toast && <div className="toast">{toast}</div>}
     <CustomerAccount open={accountOpen} onClose={()=>setAccountOpen(false)} onSessionChange={setAuthSession}/>
