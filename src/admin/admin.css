@@ -277,3 +277,39 @@
 .contact-status.read{border-color:#376d92;color:#9dd8ff;background:#376d921a}
 .contact-status.replied{border-color:#347a58;color:#a3edc1;background:#347a581a}
 .contact-inbox-page .admin-search{max-width:520px;margin:0 0 18px}
+
+
+/* RDDS Customized electric-blue admin theme — CSS-only visual override. */
+:root{font-family:'DM Sans',sans-serif;color:#eaf7ff;background:#050b12;--blue:#35baff;--cyan:#8bdcff;--ink:#eaf7ff;--muted:#9db5c7;--line:#17415d;--soft:#0b1c2a}
+body{background:radial-gradient(ellipse at 50% 0%,#103552 0,transparent 42%),#050b12;color:#eaf7ff}
+.admin-wrap{background:#050b12}
+.admin-sidebar,.admin-topbar,.admin-login-card,.orders-panel,.admin-stats article,.payment-method-card,.product-manager,.pm-form,.pm-list{background:#081521;border-color:#17415d;color:#eaf7ff;box-shadow:0 12px 35px #0005}
+.admin-brand,.admin-brand b,.admin-login-card h1,.page-heading h1,.admin-stats strong,.orders-panel-head h2,.pm-heading h2,.pm-form h3,.pm-list h3{color:#eaf7ff}
+.admin-brand small,.sidebar-label,.topbar-breadcrumb,.page-heading p:not(.admin-eyebrow),.login-subtitle,.admin-stats small,.orders-panel-head p,.pm-heading p:not(.admin-eyebrow){color:#9db5c7}
+.admin-brand-icon,.admin-logo-mark,.admin-primary{background:linear-gradient(135deg,#168bd0,#35baff);color:#04111b;box-shadow:0 8px 22px #168bd044}
+.admin-eyebrow{color:#63caff}
+.side-link{color:#a9c4d8}
+.side-link.active{background:#0d3047;color:#8bdcff}
+.side-link span,.order-count{background:#10334a;color:#8bdcff}
+.admin-user-avatar,.stat-icon,.payment-method-icon{background:#10334a;color:#8bdcff}
+.sidebar-bottom,.orders-panel-head,.order-toolbar,.admin-order,.order-details,.order-controls,.pm-list article{border-color:#17415d}
+.sidebar-bottom button,.icon-button,.refresh-button,.filter-select,.order-controls select,.pm-heading>button,.pm-actions>button:not(.admin-primary),.pm-list article>button{background:#0b1c2a;border-color:#205779;color:#c8eaff}
+.admin-search,.admin-login-card input,.pm-form input:not([type=checkbox]):not([type=file]),.pm-form select,.pm-form textarea{background:#050d15;border-color:#205779;color:#f2faff}
+.admin-login-card label,.pm-form>label:not(.pm-upload):not(.pm-active){color:#d7efff}
+.admin-login-page{background:radial-gradient(ellipse at 50% 0%,#103552,transparent 52%),#050b12}
+.admin-login-card{border-radius:18px}
+.admin-stats article:nth-child(2) .stat-icon,.admin-stats article:nth-child(3) .stat-icon,.admin-stats article:nth-child(4) .stat-icon{background:#10334a;color:#8bdcff}
+.order-card-head b,.order-details svg{color:#63caff}
+.order-card-head small,.order-customer,.order-details,.customer-note{color:#9db5c7}
+.order-card-head>strong,.order-customer b{color:#eaf7ff}
+.order-items span,.customer-note,.pm-upload{background:#0b2639;color:#c8eaff;border-color:#205779}
+.method-status.enabled{background:#103b31;color:#8ce8c5}
+.method-status.pending{background:#3b2d12;color:#f3d58b}
+.payment-info,.pm-message{background:#0d3047;color:#c8eaff}
+.admin-empty{color:#9db5c7}
+.admin-empty h3{color:#eaf7ff}
+.pm-thumb{background:#10334a;color:#8bdcff}
+.pm-upload small,.pm-product-info small{color:#9db5c7}
+.pm-product-info b{color:#eaf7ff}
+.admin-alert,.admin-error{background:#321a20;color:#ffb8c2;border-color:#85424e}
+@media(max-width:650px){.admin-sidebar{background:#071521;border-color:#17415d}.admin-topbar{background:#081521}.side-link{color:#c8eaff}}
