@@ -214,10 +214,16 @@
 @media(max-width:720px){.customer-account-panel{padding:20px}.customer-auth-content{margin:38px auto}.category-header-actions{gap:12px}.category-account-button svg{width:19px}}
 
 
-/* RDDS Customized light/dark swap: white surfaces, black text; retain blue accents and original product photography. */
-body{background:#fff!important}
-.site-shell{filter:invert(1) hue-rotate(180deg)}
-.site-shell img,.site-shell video,.site-shell canvas{filter:invert(1) hue-rotate(180deg)}
+/* Keep the original dark storefront theme; product photography stays in its uploaded colors. */
+body{background:radial-gradient(ellipse at 50% -20%,#0a1a26 0,transparent 38%),#080808!important}
+.site-shell{filter:none!important}
+.site-shell img,.site-shell video,.site-shell canvas{filter:none!important}
+.category-product-image{background:#fff!important}
+.category-product-image img{background:#fff!important;filter:none!important;object-fit:contain!important}
+.product-detail-image{background:#fff!important;box-shadow:none!important}
+.product-detail-image:after{display:none!important}
+.product-detail-image img{background:#fff!important;filter:none!important;object-fit:contain!important}
+.detail-color-image,.detail-color-image img{background:#fff!important;filter:none!important;object-fit:contain!important}
 
 /* Contact form */
 .contact-layout{max-width:1000px;margin:38px auto 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:26px;align-items:start}
