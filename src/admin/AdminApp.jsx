@@ -155,8 +155,7 @@ export default function AdminApp() {
   const exportReport = () => {
     const headers = ['Order Number','Date','Customer','Phone','City','Status','Payment Method','Payment Status','Subtotal','Delivery Fee','Total'];
     const rows = reportOrders.map(o => [o.order_number,new Date(o.created_at).toLocaleString('en-PK'),o.customer_name,o.phone,o.city,o.status,o.payment_method,o.payment_status,o.subtotal,o.delivery_fee,o.total]);
-    const csv = [headers,...rows].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('
-');
+    const csv = [headers,...rows].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('\\n');
     const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
     const link = document.createElement('a'); link.href = url; link.download = 'rdds-customized-orders-report.csv'; link.click(); URL.revokeObjectURL(url);
   };
