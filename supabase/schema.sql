@@ -72,6 +72,7 @@ create table if not exists public.products (
  image_url text,
  image_urls jsonb not null default '[]'::jsonb,
  size_options jsonb not null default '[]'::jsonb,
+ size_variants jsonb not null default '[]'::jsonb,
  color_options jsonb not null default '[]'::jsonb,
  color_variants jsonb not null default '[]'::jsonb,
  is_active boolean not null default true,
@@ -128,3 +129,6 @@ with check ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin');
 
 -- Safe upgrade for existing RDDS Customized product tables.
 alter table public.products add column if not exists special_price numeric(12,2) check (special_price is null or special_price >= 0);
+
+-- Variant-level size pricing for existing RDDS Customized products.
+alter table public.products add column if not exists size_variants jsonb not null default '[]'::jsonb;
