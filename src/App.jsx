@@ -18,6 +18,7 @@ const categories = [
 ];
 const products = [];
 const money = n => `Rs. ${n.toLocaleString('en-PK')}`;
+const salePrice = p => p.special_price!=null&&Number(p.special_price)>0&&Number(p.special_price)<Number(p.price)?Number(p.special_price):Number(p.price);
 const lightColors = { 'Ice Blue':'#bfefff', Blue:'#42a5ff', Pink:'#ff70c8', Purple:'#b78aff', Red:'#ff6262', Green:'#66f0a5', 'Warm White':'#fff1cf' };
 
 function App() {
@@ -86,7 +87,7 @@ function StoreHome() {
     p.name.toLowerCase().includes(query.toLowerCase())
   ), [catalogProducts, query, activeCategory]);
   const addToCart = p => {
-    setCart(old => [...old, p]);
+    setCart(old => [...old, {...p,price:salePrice(p)}]);
     setToast(`${p.name} added to your cart`);
     window.setTimeout(() => setToast(''), 2400);
   };
@@ -172,7 +173,7 @@ function StoreHome() {
       </section>}
 
       {currentPage === '/' && <section className="section" id="shop"><div className="section-heading"><div><p className="eyebrow">CUSTOMER FAVOURITES</p><h2>Made to be <span>loved.</span></h2></div><span className="muted">{activeCategory === 'All' ? 'Our popular picks' : <button className="clear-filter" onClick={() => setActiveCategory('All')}>Clear: {activeCategory} ×</button>}</span></div>
-        <div className="product-grid">{visibleProducts.map(p => <article className="product-card home-product-card" key={p.id} onClick={()=>setSelectedProduct(p)}><div className={`product-visual ${p.tone}`}>{p.image_url ? <img src={p.image_url} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/> : <span className="product-art">{p.art}</span>}<small>{p.tag}</small><button className="quick-add" onClick={e => {e.stopPropagation();(p.size_options||[]).length||(p.color_options||[]).length?setSelectedProduct(p):addToCart(p);}} aria-label={`Add ${p.name} to cart`}><Plus size={18}/></button></div><div className="product-info"><div><h3>{p.name}</h3><p>{money(p.price)}</p></div><button className="add-button" onClick={e => {e.stopPropagation();setSelectedProduct(p);}}>View details <Plus size={14}/></button></div></article>)}</div>
+        <div className="product-grid">{visibleProducts.map(p => <article className="product-card home-product-card" key={p.id} onClick={()=>setSelectedProduct(p)}><div className={`product-visual ${p.tone}`}>{p.image_url ? <img src={p.image_url} alt={p.name} style={{width:"100%",height:"100%",objectFit:"cover"}}/> : <span className="product-art">{p.art}</span>}<small>{p.tag}</small><button className="quick-add" onClick={e => {e.stopPropagation();(p.size_options||[]).length||(p.color_options||[]).length?setSelectedProduct(p):addToCart(p);}} aria-label={`Add ${p.name} to cart`}><Plus size={18}/></button></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.special_price!=null&&Number(p.special_price)>0&&Number(p.special_price)<Number(p.price)?<><s style={{opacity:.55,marginRight:8}}>{money(p.price)}</s><b>{money(p.special_price)}</b><small style={{display:'block',color:'#d45b78',fontWeight:700}}>{Math.round((1-Number(p.special_price)/Number(p.price))*100)}% OFF</small></>:money(p.price)}</p></div><button className="add-button" onClick={e => {e.stopPropagation();setSelectedProduct(p);}}>View details <Plus size={14}/></button></div></article>)}</div>
         {visibleProducts.length === 0 && <p className="empty-cart">No products match this search. Try another name or category.</p>}
       </section>}
 
