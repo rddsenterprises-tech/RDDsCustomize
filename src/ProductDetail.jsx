@@ -10,17 +10,19 @@ export default function ProductDetail({product,onBack,cart,onAdd,onRemove,total,
  const [selectedSize,setSelectedSize]=useState('');
  const [selectedColor,setSelectedColor]=useState('');
  const [quantity,setQuantity]=useState(1);
+ const saleActive=product.special_price!=null&&Number(product.special_price)>0&&Number(product.special_price)<Number(product.price);
+ const effectivePrice=saleActive?Number(product.special_price):Number(product.price);
  const needsSelection=(sizes.length>0&&!selectedSize)||(colors.length>0&&!selectedColor);
  const selectedVariant=variants.find(v=>v.name===selectedColor);
  const galleryImages=[...(selectedVariant?.image_url?[selectedVariant.image_url]:[]),...images].filter((url,i,all)=>url&&all.indexOf(url)===i).slice(0,4);
- const add=()=>{if(needsSelection)return;for(let i=0;i<quantity;i++)onAdd({...product,selected_size:selectedSize||null,selected_color:selectedColor||null});};
+ const add=()=>{if(needsSelection)return;for(let i=0;i<quantity;i++)onAdd({...product,price:effectivePrice,selected_size:selectedSize||null,selected_color:selectedColor||null});};
  return <main className="product-detail-page">
   <div className="product-detail-top"><button className="product-back" onClick={onBack}><ArrowLeft size={16}/> Back to collection</button><span>RDDS CUSTOMIZED <i>/</i> PRODUCT DETAILS</span></div>
   <div className="product-detail-layout"><section className="product-detail-main">
    <div className="product-detail-gallery"><div className="product-detail-image">{galleryImages[activeImage]?<img src={galleryImages[activeImage]} alt={product.name}/>:<div className="product-detail-placeholder">✧</div>}<span className="detail-tag">{product.tag||'Made to order'}</span></div>
     {galleryImages.length>1&&<div className="product-detail-thumbs">{galleryImages.map((url,i)=><button key={url} className={activeImage===i?'active':''} onClick={()=>setActiveImage(i)}><img src={url} alt={product.name+' view '+(i+1)}/></button>)}</div>}
    </div>
-   <div className="product-detail-copy"><p className="eyebrow">MADE TO BE YOURS</p><h1>{product.name}</h1><div className="detail-price">{money(product.price)}</div><p className="detail-description">{product.description||'A thoughtfully customized piece, created to make your moments and spaces more personal.'}</p>
+   <div className="product-detail-copy"><p className="eyebrow">MADE TO BE YOURS</p><h1>{product.name}</h1><div className="detail-price">{saleActive?<><s style={{opacity:.55,fontSize:'.78em',marginRight:10}}>{money(product.price)}</s><strong>{money(effectivePrice)}</strong><small style={{display:'inline-block',marginLeft:10,color:'#d45b78',fontWeight:700}}>{Math.round((1-effectivePrice/Number(product.price))*100)}% OFF</small></>:money(product.price)}</div><p className="detail-description">{product.description||'A thoughtfully customized piece, created to make your moments and spaces more personal.'}</p>
     {(sizes.length>0||colors.length>0)&&<div className="detail-variant-options">
      {sizes.length>0&&<div className="detail-option-group"><span className="detail-option-title">Choose size</span><div className="detail-size-choices">{sizes.map(size=><button type="button" key={size} className={selectedSize===size?'selected':''} aria-pressed={selectedSize===size} onClick={()=>setSelectedSize(size)}>{size}</button>)}</div></div>}
      {colors.length>0&&<div className="detail-option-group"><span className="detail-option-title">Choose colour</span><div className="detail-color-choices">{colors.map(color=>{const variant=variants.find(v=>v.name===color);return <button type="button" key={color} className={selectedColor===color?'selected':''} aria-pressed={selectedColor===color} onClick={()=>{setSelectedColor(color);setActiveImage(0);}}><span className="detail-color-image">{variant?.image_url?<img src={variant.image_url} alt=""/>:<i/>}</span><span>{color}</span></button>})}</div></div>}
