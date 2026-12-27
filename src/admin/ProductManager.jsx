@@ -8,7 +8,7 @@ const splitOptions=value=>String(value||'').split(',').map(v=>v.trim()).filter(B
 
 export default function ProductManager(){
  const empty={name:'',price:'',category:categories[0],description:'',tag:'Made to order',is_active:true,size_enabled:false,size_text:'',color_enabled:false,color_text:''};
- const [products,setProducts]=useState([]),[form,setForm]=useState(empty),[files,setFiles]=useState([]),[keptImages,setKeptImages]=useState([]),[previews,setPreviews]=useState([]),[editing,setEditing]=useState(null),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[message,setMessage]=useState(''),[view,setView]=useState('list');
+ const [products,setProducts]=useState([]),[form,setForm]=useState(empty),[files,setFiles]=useState([]),[colorVariants,setColorVariants]=useState([]),[keptImages,setKeptImages]=useState([]),[previews,setPreviews]=useState([]),[editing,setEditing]=useState(null),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[message,setMessage]=useState(''),[view,setView]=useState('list');
  const load=async()=>{if(!supabase)return;setLoading(true);const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error)setMessage(error.message);else setProducts(data||[]);setLoading(false);};
  useEffect(()=>{load();},[]);
  const choose=e=>{
@@ -29,19 +29,25 @@ export default function ProductManager(){
   if(index<keptImages.length){setKeptImages(old=>old.filter((_,i)=>i!==index));setPreviews(old=>old.filter((_,i)=>i!==index));}
   else{const fileIndex=index-keptImages.length;setFiles(old=>old.filter((_,i)=>i!==fileIndex));setPreviews(old=>old.filter((_,i)=>i!==index));}
  };
- const openAdd=()=>{setEditing(null);setForm(empty);setFiles([]);setKeptImages([]);setPreviews([]);setMessage('');setView('form');};
- const backToList=()=>{setView('list');setEditing(null);setForm(empty);setFiles([]);setKeptImages([]);setPreviews([]);};
+ const openAdd=()=>{setEditing(null);setForm(empty);setFiles([]);setColorVariants([]);setKeptImages([]);setPreviews([]);setMessage('');setView('form');};
+ const backToList=()=>{setView('list');setEditing(null);setForm(empty);setFiles([]);setColorVariants([]);setKeptImages([]);setPreviews([]);};
  const save=async e=>{e.preventDefault();setBusy(true);setMessage('');try{
    let uploaded=[];for(const file of files){const ext=file.name.split('.').pop().toLowerCase();const path='products/'+crypto.randomUUID()+'/'+Date.now()+'.'+ext;const {error}=await supabase.storage.from('product-images').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;const {data}=supabase.storage.from('product-images').getPublicUrl(path);uploaded.push(data.publicUrl);}
    const imageUrls=[...keptImages,...uploaded].slice(0,3);
-   const payload={name:form.name.trim(),price:Number(form.price),category:form.category,description:form.description.trim(),tag:form.tag.trim(),is_active:form.is_active,image_urls:imageUrls,image_url:imageUrls[0]||null,size_options:form.size_enabled?splitOptions(form.size_text):[],color_options:form.color_enabled?splitOptions(form.color_text):[]};
+   const savedVariants=[];
+   for(const variant of colorVariants.filter(v=>v.name.trim())){
+    let image_url=variant.image_url||null;
+    if(variant.file){const ext=variant.file.name.split('.').pop().toLowerCase();const path='color-variants/'+crypto.randomUUID()+'/'+Date.now()+'.'+ext;const {error}=await supabase.storage.from('product-images').upload(path,variant.file,{contentType:variant.file.type,upsert:false});if(error)throw error;image_url=supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl;}
+    savedVariants.push({name:variant.name.trim(),image_url});
+   }
+   const payload={name:form.name.trim(),price:Number(form.price),category:form.category,description:form.description.trim(),tag:form.tag.trim(),is_active:form.is_active,image_urls:imageUrls,image_url:imageUrls[0]||null,size_options:form.size_enabled?splitOptions(form.size_text):[],color_options:form.color_enabled?savedVariants.map(v=>v.name):[],color_variants:form.color_enabled?savedVariants:[]};
    const result=editing?await supabase.from('products').update(payload).eq('id',editing):await supabase.from('products').insert(payload);
    if(result.error)throw result.error;await load();backToList();setMessage(editing?'Product updated successfully.':'Product added successfully.');
  }catch(err){setMessage(err.message||'Could not save product.');}finally{setBusy(false);}};
  const edit=p=>{
   const images=(p.image_urls||[]).length?p.image_urls:(p.image_url?[p.image_url]:[]);
   setEditing(p.id);setForm({name:p.name,price:String(p.price),category:p.category,description:p.description||'',tag:p.tag||'',is_active:p.is_active,size_enabled:(p.size_options||[]).length>0,size_text:(p.size_options||[]).join(', '),color_enabled:(p.color_options||[]).length>0,color_text:(p.color_options||[]).join(', ')});
-  setFiles([]);setKeptImages(images.slice(0,3));setPreviews(images.slice(0,3));setMessage('');setView('form');
+  setFiles([]);setColorVariants((p.color_variants||[]).length?p.color_variants.map(v=>({...v,file:null})):((p.color_options||[]).map(name=>({name,image_url:null,file:null}))));setKeptImages(images.slice(0,3));setPreviews(images.slice(0,3));setMessage('');setView('form');
  };
  const remove=async p=>{if(!confirm('Delete '+p.name+'? This cannot be undone.'))return;const {error}=await supabase.from('products').delete().eq('id',p.id);if(error)setMessage(error.message);else{setProducts(old=>old.filter(x=>x.id!==p.id));setMessage('Product deleted.');}};
  const toggle=async p=>{const {error}=await supabase.from('products').update({is_active:!p.is_active}).eq('id',p.id);if(error)setMessage(error.message);else setProducts(old=>old.map(x=>x.id===p.id?{...x,is_active:!x.is_active}:x));};
@@ -67,7 +73,7 @@ export default function ProductManager(){
     <label className="pm-option-toggle"><input type="checkbox" checked={form.size_enabled} onChange={e=>setForm({...form,size_enabled:e.target.checked})}/> Enable size selection</label>
     {form.size_enabled&&<label className="pm-option-input">Available sizes <input value={form.size_text} onChange={e=>setForm({...form,size_text:e.target.value})} placeholder="Small, Medium, Large, XL"/><small>Enter sizes separated by commas.</small></label>}
     <label className="pm-option-toggle"><input type="checkbox" checked={form.color_enabled} onChange={e=>setForm({...form,color_enabled:e.target.checked})}/> Enable colour selection</label>
-    {form.color_enabled&&<label className="pm-option-input">Available colours <input value={form.color_text} onChange={e=>setForm({...form,color_text:e.target.value})} placeholder="Black, White, Blue, Pink"/><small>Enter colour names separated by commas.</small></label>}
+    {form.color_enabled&&<div className="pm-option-input"><small>Add each colour separately and attach its matching product image.</small>{colorVariants.map((variant,index)=><div key={index} className="pm-color-variant-row"><input aria-label="Colour name" value={variant.name} onChange={e=>setColorVariants(old=>old.map((v,i)=>i===index?{...v,name:e.target.value}:v))} placeholder="e.g. Black"/><label className="pm-color-image">{variant.file?.name|| (variant.image_url?'Image selected':'Choose colour image')}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setMessage('Colour image must be JPG, PNG or WEBP and 5 MB or smaller.');return;}setColorVariants(old=>old.map((v,i)=>i===index?{...v,file,image_url:null}:v));}}/></label>{(variant.file||variant.image_url)&&<img className="pm-color-preview" src={variant.file?URL.createObjectURL(variant.file):variant.image_url} alt="Colour preview"/>}<button type="button" onClick={()=>setColorVariants(old=>old.filter((_,i)=>i!==index))}>Remove</button></div>)}<button type="button" className="pm-add-color" onClick={()=>setColorVariants(old=>[...old,{name:'',image_url:null,file:null}])}>+ Add another colour</button></div>}
    </div>
    <div className="pm-upload"><ImagePlus size={22}/><span>Product images ({previews.length}/3)</span><small>Upload up to 3 JPG, PNG or WEBP images · Maximum 5 MB each</small><input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={previews.length>=3} onChange={choose}/></div>
    {previews.length>0&&<div className="pm-previews">{previews.map((src,i)=><div className="pm-preview-item" key={src+'-'+i}><img src={src} alt={'Product preview '+(i+1)}/><button type="button" onClick={()=>removeImage(i)} aria-label="Remove image"><X size={14}/></button></div>)}</div>}
