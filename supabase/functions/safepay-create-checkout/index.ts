@@ -12,6 +12,8 @@ Deno.serve(async(req)=>{
   const {order_id}=await req.json();
   if(typeof order_id!=="string") return Response.json({error:"order_id is required"},{status:400,headers:cors});
   const admin=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const {data:settings}=await admin.from("payment_settings").select("safepay_enabled").eq("id",true).maybeSingle();
+  if(!settings?.safepay_enabled) return Response.json({error:"Safepay is not enabled by the store administrator."},{status:403,headers:cors});
   const {data:order,error}=await admin.from("orders").select("id,user_id,total,payment_method,payment_status,order_number").eq("id",order_id).eq("user_id",user.id).single();
   if(error||!order||order.payment_method!=="safepay"||order.payment_status==="Paid") return Response.json({error:"Order unavailable for payment"},{status:404,headers:cors});
   const secret=Deno.env.get("SAFEPAY_SECRET_KEY"), merchant=Deno.env.get("SAFEPAY_API_KEY");
@@ -32,7 +34,8 @@ Deno.serve(async(req)=>{
   const checkoutBase=environment==="production"?"https://getsafepay.com/checkout/pay":"https://sandbox.api.getsafepay.com/checkout/pay";
   const params=new URLSearchParams({tracker,tbt,environment,source:"hosted",redirect_url:site+"/shop?payment=complete",cancel_url:site+"/shop?payment=cancel"});
   const checkout_url=checkoutBase+"?"+params.toString();
-  await admin.from("orders").update({safepay_tracker:tracker,payment_status:"Awaiting verification"}).eq("id",order.id);
+  const {error:updateError}=await admin.from("orders").update({safepay_tracker:tracker,payment_status:"Awaiting verification"}).eq("id",order.id);
+  if(updateError) return Response.json({error:"Could not save payment tracker"},{status:500,headers:cors});
   return Response.json({checkout_url,tracker},{headers:cors});
  } catch(e) { return Response.json({error:e instanceof Error?e.message:"Unexpected error"},{status:500,headers:cors}); }
 });
