@@ -55,7 +55,7 @@ export default function CategoryPage({category}) {
   const total=useMemo(()=>cart.reduce((s,p)=>s+Number(p.price),0),[cart]);
   const deliveryFee=customer.city.trim().toLowerCase().includes('karachi')?300:500;
   const grandTotal=total+deliveryFee;
-  const add=p=>setCart(old=>[...old,{...p,price:salePrice(p)}]);
+  const add=p=>setCart(old=>[...old,{...p,price:(p.selected_size||p.selected_color)?Number(p.price):salePrice(p)}]);
   const removeCartItem=index=>setCart(old=>old.filter((_,i)=>i!==index));
   const placeOrder=async e=>{
     e.preventDefault();
