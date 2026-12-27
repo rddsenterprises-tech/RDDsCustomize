@@ -263,3 +263,9 @@ body{background:#fff!important}
 .detail-color-image img{width:100%;height:100%;object-fit:cover}
 .detail-color-image i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#777,#ddd);border:1px solid #ffffff55}
 .detail-color-choices button.selected .detail-color-image{border-color:#8bd4ff}
+
+
+/* Keep the white SVG logo visible on the inverted white storefront. */
+.site-shell .brand-logo{filter:none!important;display:block;width:190px;max-width:32vw;height:auto;object-fit:contain}
+.category-page .footer-main .brand-logo{width:190px}
+.category-product-image img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
