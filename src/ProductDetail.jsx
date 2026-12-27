@@ -5,22 +5,25 @@ export default function ProductDetail({product,onBack,cart,onAdd,onRemove,total,
  const [activeImage,setActiveImage]=useState(0);
  const images=[...(product.image_urls||[]),...(product.image_url?[product.image_url]:[])].filter((url,i,all)=>url&&all.indexOf(url)===i).slice(0,3);
  const sizes=Array.isArray(product.size_options)?product.size_options:[];
- const colors=Array.isArray(product.color_options)?product.color_options:[];
+ const variants=Array.isArray(product.color_variants)?product.color_variants:[];
+ const colors=variants.length?variants.map(v=>v.name):(Array.isArray(product.color_options)?product.color_options:[]);
  const [selectedSize,setSelectedSize]=useState('');
  const [selectedColor,setSelectedColor]=useState('');
  const [quantity,setQuantity]=useState(1);
  const needsSelection=(sizes.length>0&&!selectedSize)||(colors.length>0&&!selectedColor);
+ const selectedVariant=variants.find(v=>v.name===selectedColor);
+ const galleryImages=[...(selectedVariant?.image_url?[selectedVariant.image_url]:[]),...images].filter((url,i,all)=>url&&all.indexOf(url)===i).slice(0,4);
  const add=()=>{if(needsSelection)return;for(let i=0;i<quantity;i++)onAdd({...product,selected_size:selectedSize||null,selected_color:selectedColor||null});};
  return <main className="product-detail-page">
   <div className="product-detail-top"><button className="product-back" onClick={onBack}><ArrowLeft size={16}/> Back to collection</button><span>RDDS CUSTOMIZED <i>/</i> PRODUCT DETAILS</span></div>
   <div className="product-detail-layout"><section className="product-detail-main">
-   <div className="product-detail-gallery"><div className="product-detail-image">{images[activeImage]?<img src={images[activeImage]} alt={product.name}/>:<div className="product-detail-placeholder">✧</div>}<span className="detail-tag">{product.tag||'Made to order'}</span></div>
-    {images.length>1&&<div className="product-detail-thumbs">{images.map((url,i)=><button key={url} className={activeImage===i?'active':''} onClick={()=>setActiveImage(i)}><img src={url} alt={product.name+' view '+(i+1)}/></button>)}</div>}
+   <div className="product-detail-gallery"><div className="product-detail-image">{galleryImages[activeImage]?<img src={galleryImages[activeImage]} alt={product.name}/>:<div className="product-detail-placeholder">✧</div>}<span className="detail-tag">{product.tag||'Made to order'}</span></div>
+    {galleryImages.length>1&&<div className="product-detail-thumbs">{galleryImages.map((url,i)=><button key={url} className={activeImage===i?'active':''} onClick={()=>setActiveImage(i)}><img src={url} alt={product.name+' view '+(i+1)}/></button>)}</div>}
    </div>
    <div className="product-detail-copy"><p className="eyebrow">MADE TO BE YOURS</p><h1>{product.name}</h1><div className="detail-price">{money(product.price)}</div><p className="detail-description">{product.description||'A thoughtfully customized piece, created to make your moments and spaces more personal.'}</p>
     {(sizes.length>0||colors.length>0)&&<div className="detail-variant-options">
      {sizes.length>0&&<label>Choose size<select value={selectedSize} onChange={e=>setSelectedSize(e.target.value)}><option value="">Select size</option>{sizes.map(size=><option key={size} value={size}>{size}</option>)}</select></label>}
-     {colors.length>0&&<label>Choose colour<select value={selectedColor} onChange={e=>setSelectedColor(e.target.value)}><option value="">Select colour</option>{colors.map(color=><option key={color} value={color}>{color}</option>)}</select></label>}
+     {colors.length>0&&<label>Choose colour<select value={selectedColor} onChange={e=>{setSelectedColor(e.target.value);setActiveImage(0);}}><option value="">Select colour</option>{colors.map(color=><option key={color} value={color}>{color}</option>)}</select></label>}
     </div>}
     <div className="detail-benefits"><span><ShieldCheck/> Quality checked</span><span><Truck/> Delivery across Pakistan</span><span><RotateCcw/> Made with care</span></div>
     <div className="detail-buy-row"><div className="detail-quantity"><button onClick={()=>setQuantity(q=>Math.max(1,q-1))}><Minus size={15}/></button><b>{quantity}</b><button onClick={()=>setQuantity(q=>q+1)}><Plus size={15}/></button></div><button className="btn btn-blue detail-add" disabled={needsSelection} onClick={add}>Add to cart <ShoppingBag size={17}/></button></div>
