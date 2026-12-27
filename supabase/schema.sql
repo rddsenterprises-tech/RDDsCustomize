@@ -66,6 +66,7 @@ create table if not exists public.products (
  name text not null,
  description text,
  price numeric(12,2) not null check (price >= 0),
+ special_price numeric(12,2) check (special_price is null or special_price >= 0),
  category text not null check (category in ('Personalized Gifts','Neon Signs','LED Lighting','Wall Décor','Photo Frames','Custom Apparel')),
  tag text,
  image_url text,
@@ -123,3 +124,7 @@ create policy "Signed-in admins can update contact messages" on public.contact_m
 for update to authenticated
 using ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin')
 with check ((auth.jwt() -> 'app_metadata' ->> 'app_role') = 'admin');
+
+
+-- Safe upgrade for existing RDDS Customized product tables.
+alter table public.products add column if not exists special_price numeric(12,2) check (special_price is null or special_price >= 0);
