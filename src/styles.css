@@ -250,3 +250,16 @@ body{background:#fff!important}
 .cart-line>span small{display:block;margin-top:4px;color:#7dbde5;font-size:10px}
 .receipt-items small{display:block;margin-top:4px;color:#58758a;font-size:10px}
 @media(max-width:520px){.detail-variant-options{grid-template-columns:1fr}}
+
+/* Distinct customer size and colour selectors (no dropdowns) */
+.detail-option-group{display:grid;gap:10px}
+.detail-option-title{font-size:11px;letter-spacing:.4px;color:#a9c9dd}
+.detail-size-choices,.detail-color-choices{display:flex;flex-wrap:wrap;gap:9px}
+.detail-size-choices button{min-width:48px;padding:10px 14px;border:1px solid #31566f;border-radius:6px;background:#07111a;color:#cfe8f8;font-size:11px;cursor:pointer;transition:.18s}
+.detail-size-choices button:hover,.detail-size-choices button.selected{border-color:#63b9f2;background:linear-gradient(135deg,#123b59,#164d70);color:#fff;box-shadow:0 0 0 2px #54aeee20,0 0 16px #168bd333}
+.detail-color-choices button{min-width:76px;display:grid;justify-items:center;gap:6px;padding:7px 8px;border:1px solid #31566f;border-radius:7px;background:#07111a;color:#cfe8f8;font-size:10px;cursor:pointer;transition:.18s}
+.detail-color-choices button:hover,.detail-color-choices button.selected{border-color:#63b9f2;background:#102b3e;color:#fff;box-shadow:0 0 0 2px #54aeee20,0 0 16px #168bd333}
+.detail-color-image{width:48px;height:48px;display:grid;place-items:center;overflow:hidden;border:1px solid #31566f;border-radius:5px;background:#0b1b27}
+.detail-color-image img{width:100%;height:100%;object-fit:cover}
+.detail-color-image i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#777,#ddd);border:1px solid #ffffff55}
+.detail-color-choices button.selected .detail-color-image{border-color:#8bd4ff}
