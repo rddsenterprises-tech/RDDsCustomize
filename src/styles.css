@@ -273,7 +273,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#0a1a26 0,transparent 38%),#
 
 /* Keep the white SVG logo visible on the inverted white storefront. */
 .site-shell .brand{display:flex!important;align-items:center;flex:0 0 auto;min-width:0;visibility:visible!important;opacity:1!important}
-.site-shell .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5;flex:0 0 auto;width:clamp(150px,19vw,230px);max-width:42vw;height:auto;min-height:38px;object-fit:contain;filter:brightness(0) invert(1)!important}
+.site-shell .brand-logo{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5;flex:0 0 auto;width:clamp(150px,19vw,230px);max-width:42vw;height:auto;min-height:38px;object-fit:contain;filter:none!important}
 .category-page .footer-main .brand-logo{width:clamp(150px,19vw,230px);max-width:42vw}
 @media(max-width:720px){.site-shell .header .brand-logo{width:clamp(138px,43vw,175px);max-width:43vw}.site-shell .footer-main .brand-logo{width:150px;max-width:42vw}}
 .category-product-image img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
