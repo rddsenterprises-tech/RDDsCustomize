@@ -23,7 +23,9 @@ export default function AdminApp() {
   const [reportFrom, setReportFrom] = useState('');
   const [reportTo, setReportTo] = useState('');
   const [reportCity, setReportCity] = useState('All');
-  const [reportStatus, setReportStatus] = useState('All');\n  const [paymentConfig,setPaymentConfig] = useState({sadapay_account_title:'',sadapay_account_number:'',sadapay_bank_name:'',sadapay_instructions:'',sadapay_enabled:false,safepay_enabled:false});\n  const [savingPaymentConfig,setSavingPaymentConfig] = useState(false);
+  const [reportStatus, setReportStatus] = useState('All');
+  const [paymentConfig,setPaymentConfig] = useState({sadapay_account_title:'',sadapay_account_number:'',sadapay_bank_name:'',sadapay_instructions:'',sadapay_enabled:false,safepay_enabled:false});
+  const [savingPaymentConfig,setSavingPaymentConfig] = useState(false);
 
   useEffect(() => {
     if (!supabase) return;
@@ -55,7 +57,32 @@ export default function AdminApp() {
     if (err) setError(err.message); else setOrders(data || []);
     setLoading(false);
   };
-  useEffect(() => { if (session) { loadOrders(); loadPaymentConfig(); } }, [session]);\n\n  const loadPaymentConfig = async () => {\n    if(!supabase)return;\n    const {data,error:err}=await supabase.from('payment_settings').select('*').eq('id',true).maybeSingle();\n    if(err){setError(err.message);return;}\n    if(data)setPaymentConfig({sadapay_account_title:data.sadapay_account_title||'',sadapay_account_number:data.sadapay_account_number||'',sadapay_bank_name:data.sadapay_bank_name||'',sadapay_instructions:data.sadapay_instructions||'',sadapay_enabled:!!data.sadapay_enabled,safepay_enabled:!!data.safepay_enabled});\n  };\n  const savePaymentConfig = async e => {\n    e.preventDefault();setSavingPaymentConfig(true);setError('');\n    const payload={id:true,...paymentConfig,sadapay_enabled:!!paymentConfig.sadapay_enabled&&!!paymentConfig.sadapay_account_title.trim()&&!!paymentConfig.sadapay_account_number.trim(),updated_at:new Date().toISOString()};\n    const {error:err}=await supabase.from('payment_settings').upsert(payload,{onConflict:'id'});\n    setSavingPaymentConfig(false);if(err)setError(err.message);else setError('Payment settings saved.');\n  };\n  const reviewSadaPay = async (id,approved) => {\n    const reason=approved?null:(window.prompt('Reason for rejecting this payment proof:')||'');\n    if(!approved&&!reason.trim())return;\n    const {error:err}=await supabase.rpc('admin_review_sadapay',{p_order_id:id,p_approved:approved,p_reason:reason});\n    if(err){setError(err.message);return;}\n    setOrders(old=>old.map(o=>o.id===id?{...o,payment_status:approved?'Paid':'Unpaid',payment_rejection_reason:approved?null:reason}:o));\n  };\n  const openPaymentProof = async path => {\n    const {data,error:err}=await supabase.storage.from('payment-receipts').createSignedUrl(path,60);\n    if(err){setError(err.message);return;}\n    window.open(data.signedUrl,'_blank','noopener,noreferrer');\n  };
+  useEffect(() => { if (session) { loadOrders(); loadPaymentConfig(); } }, [session]);
+
+  const loadPaymentConfig = async () => {
+    if(!supabase)return;
+    const {data,error:err}=await supabase.from('payment_settings').select('*').eq('id',true).maybeSingle();
+    if(err){setError(err.message);return;}
+    if(data)setPaymentConfig({sadapay_account_title:data.sadapay_account_title||'',sadapay_account_number:data.sadapay_account_number||'',sadapay_bank_name:data.sadapay_bank_name||'',sadapay_instructions:data.sadapay_instructions||'',sadapay_enabled:!!data.sadapay_enabled,safepay_enabled:!!data.safepay_enabled});
+  };
+  const savePaymentConfig = async e => {
+    e.preventDefault();setSavingPaymentConfig(true);setError('');
+    const payload={id:true,...paymentConfig,sadapay_enabled:!!paymentConfig.sadapay_enabled&&!!paymentConfig.sadapay_account_title.trim()&&!!paymentConfig.sadapay_account_number.trim(),updated_at:new Date().toISOString()};
+    const {error:err}=await supabase.from('payment_settings').upsert(payload,{onConflict:'id'});
+    setSavingPaymentConfig(false);if(err)setError(err.message);else setError('Payment settings saved.');
+  };
+  const reviewSadaPay = async (id,approved) => {
+    const reason=approved?null:(window.prompt('Reason for rejecting this payment proof:')||'');
+    if(!approved&&!reason.trim())return;
+    const {error:err}=await supabase.rpc('admin_review_sadapay',{p_order_id:id,p_approved:approved,p_reason:reason});
+    if(err){setError(err.message);return;}
+    setOrders(old=>old.map(o=>o.id===id?{...o,payment_status:approved?'Paid':'Unpaid',payment_rejection_reason:approved?null:reason}:o));
+  };
+  const openPaymentProof = async path => {
+    const {data,error:err}=await supabase.storage.from('payment-receipts').createSignedUrl(path,60);
+    if(err){setError(err.message);return;}
+    window.open(data.signedUrl,'_blank','noopener,noreferrer');
+  };
 
   const login = async e => {
     e.preventDefault(); setError('');
@@ -128,7 +155,8 @@ export default function AdminApp() {
   const exportReport = () => {
     const headers = ['Order Number','Date','Customer','Phone','City','Status','Payment Method','Payment Status','Subtotal','Delivery Fee','Total'];
     const rows = reportOrders.map(o => [o.order_number,new Date(o.created_at).toLocaleString('en-PK'),o.customer_name,o.phone,o.city,o.status,o.payment_method,o.payment_status,o.subtotal,o.delivery_fee,o.total]);
-    const csv = [headers,...rows].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('\n');
+    const csv = [headers,...rows].map(row => row.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(',')).join('
+');
     const url = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
     const link = document.createElement('a'); link.href = url; link.download = 'rdds-customized-orders-report.csv'; link.click(); URL.revokeObjectURL(url);
   };
