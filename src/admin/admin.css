@@ -313,3 +313,24 @@ body{background:radial-gradient(ellipse at 50% 0%,#103552 0,transparent 42%),#05
 .pm-product-info b{color:#eaf7ff}
 .admin-alert,.admin-error{background:#321a20;color:#ffb8c2;border-color:#85424e}
 @media(max-width:650px){.admin-sidebar{background:#071521;border-color:#17415d}.admin-topbar{background:#081521}.side-link{color:#c8eaff}}
+
+
+
+/* Product option controls and three-image gallery management */
+.pm-option-panel{display:grid;gap:13px;margin:18px 0;padding:18px;border:1px solid #28485e;border-radius:9px;background:#0a151e}
+.pm-option-title{display:grid;gap:5px}.pm-option-title b{font-size:13px;color:#e4f3fc}.pm-option-title small,.pm-option-input small{font-size:10px;color:#829bab}
+.pm-option-toggle{display:flex!important;align-items:center;gap:9px!important;margin:0!important;color:#c5dceb!important;font-size:12px!important}
+.pm-option-toggle input,.pm-active input{accent-color:#48a9e8}
+.pm-option-input{display:grid!important;gap:7px!important;margin:0 0 4px 25px!important;color:#a9c9dd!important;font-size:11px!important}
+.pm-option-input input{width:100%;padding:11px 12px;border:1px solid #29495f;border-radius:5px;background:#07111a;color:#eef8ff}
+.pm-upload{position:relative;display:grid;justify-items:center;gap:7px;padding:24px 15px;border:1px dashed #3c83ad;border-radius:8px;background:#0a1721;color:#9ed9ff;cursor:pointer;text-align:center}
+.pm-upload span{font-size:12px;font-weight:700}.pm-upload small{font-size:10px;color:#819cad}
+.pm-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pm-upload input:disabled{cursor:not-allowed}
+.pm-previews{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.pm-preview-item{position:relative;width:90px;height:90px;border:1px solid #315d78;border-radius:7px;overflow:hidden;background:#07111a}
+.pm-preview-item img{width:100%;height:100%;object-fit:cover}
+.pm-preview-item button{position:absolute;top:4px;right:4px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#07111add;color:#fff}
+.pm-form-footer{display:flex;gap:10px;align-items:center;margin-top:18px}
+.pm-form-footer>button[type=button]{padding:11px 16px;border:1px solid #34536a;border-radius:5px;background:#0b1822;color:#b5cbd9}
+.pm-table td{vertical-align:middle}
