@@ -88,7 +88,7 @@ function StoreHome() {
     p.name.toLowerCase().includes(query.toLowerCase())
   ), [catalogProducts, query, activeCategory]);
   const addToCart = p => {
-    setCart(old => [...old, {...p,price:salePrice(p)}]);
+    setCart(old => [...old, {...p,price:(p.selected_size||p.selected_color)?Number(p.price):salePrice(p)}]);
     setToast(`${p.name} added to your cart`);
     window.setTimeout(() => setToast(''), 2400);
   };
