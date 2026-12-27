@@ -108,7 +108,7 @@ export default function CategoryPage({category}) {
       <section className="trust-strip"><div><b>Delivery Across Pakistan</b><small>Carefully packed, delivered to you</small></div><div><b>Made With Care</b><small>Quality you can feel</small></div><div><b>Personal Support</b><small>We help bring your idea to life</small></div></section>
       </>}
     </main>
-    <footer id="contact"><div className="footer-main"><a className="brand" href="/"><span className="brand-mark">✧</span><span><b>RDDS</b><em>Customized</em><small>Imagine it... We Customize it!</small></span></a><p>Little details. Big feelings.<br/>Made personal, just for you.</p><div className="footer-links"><a href="/">Home</a><a href="/design-your-own">Design Your Own</a><a href="/about">About</a><a href="/contact">Contact</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RDDS Customized. All rights reserved.</span></div></footer>
+    <footer id="contact"><div className="footer-main"><a className="brand" href="/" aria-label="RDDS Customized home"><img className="brand-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/></a><p>Little details. Big feelings.<br/>Made personal, just for you.</p><div className="footer-links"><a href="/">Home</a><a href="/design-your-own">Design Your Own</a><a href="/about">About</a><a href="/contact">Contact</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} RDDS Customized. All rights reserved.</span></div></footer>
     {notice&&<div className="toast" onClick={()=>setNotice('')}>{notice}</div>}
     <CustomerAccount open={accountOpen} onClose={()=>setAccountOpen(false)} onSessionChange={setAuthSession}/>
 
