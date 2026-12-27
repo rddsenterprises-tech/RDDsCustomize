@@ -60,7 +60,7 @@ export default function CategoryPage({category}) {
   const placeOrder=async e=>{
     e.preventDefault();
     if(!supabase||!authSession?.user){setNotice('Please sign in before placing an order.');return;}
-    if(customer.payment==='sadapay'&&!proofFile){setNotice('Please upload your SadaPay transfer receipt.');return;}
+    if(customer.payment==='sadapay'&&!proofFile){setNotice('Please upload your SadaPay transfer receipt.');return;}\n    if(customer.payment==='sadapay'&&proofFile&&(proofFile.size>5*1024*1024||!['image/jpeg','image/png','image/webp','application/pdf'].includes(proofFile.type))){setNotice('Receipt must be JPG, PNG, WEBP or PDF and no larger than 5 MB.');return;}
     if(customer.payment==='sadapay'&&!paymentReference.trim()){setNotice('Please enter your SadaPay transaction reference.');return;}
     if(customer.payment==='sadapay'&&!paymentSettings?.sadapay_enabled){setNotice('SadaPay details are not configured yet.');return;}
     setSaving(true);
