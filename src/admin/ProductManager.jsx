@@ -12,11 +12,18 @@ export default function ProductManager(){
  const load=async()=>{if(!supabase)return;setLoading(true);const {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});if(error)setMessage(error.message);else setProducts(data||[]);setLoading(false);};
  useEffect(()=>{load();},[]);
  const choose=e=>{
-  const selected=Array.from(e.target.files||[]);
-  if(keptImages.length+selected.length>3){setMessage('A product can have a maximum of 3 images. Remove an image first.');e.target.value='';return;}
+  const picker=e.target;
+  const selected=Array.from(picker.files||[]);
+  picker.value='';
+  if(!selected.length)return;
+  const alreadySelected=keptImages.length+files.length;
+  if(alreadySelected+selected.length>3){setMessage('A product can have a maximum of 3 images. You can add '+(3-alreadySelected)+' more.');return;}
   if(selected.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type))){setMessage('Only JPG, PNG and WEBP images are allowed.');return;}
   if(selected.some(f=>f.size>5*1024*1024)){setMessage('Each image must be 5 MB or smaller.');return;}
-  setFiles(selected);setPreviews([...keptImages,...selected.map(f=>URL.createObjectURL(f))]);setMessage('');
+  const nextFiles=[...files,...selected];
+  setFiles(nextFiles);
+  setPreviews([...keptImages,...nextFiles.map(f=>URL.createObjectURL(f))]);
+  setMessage('');
  };
  const removeImage=index=>{
   if(index<keptImages.length){setKeptImages(old=>old.filter((_,i)=>i!==index));setPreviews(old=>old.filter((_,i)=>i!==index));}
