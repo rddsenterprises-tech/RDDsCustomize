@@ -164,7 +164,7 @@ function StoreHome() {
             <div className="name-style-tabs" role="group" aria-label="Choose name style"><button type="button" className={nameStyle === 'Single Name' ? 'active' : ''} onClick={()=>{setNameStyle('Single Name');setCustomName('');}}>Single Name</button><button type="button" className={nameStyle === 'Couple Name' ? 'active' : ''} onClick={()=>{setNameStyle('Couple Name');setCustomName('');}}>Couple Name</button></div>
             {nameStyle === 'Couple Name' ? <><div className="couple-name-fields"><label>First name<input value={coupleNameOne} onChange={e=>setCoupleNameOne(e.target.value)} placeholder="e.g. Danish"/></label><label>Second name<input value={coupleNameTwo} onChange={e=>setCoupleNameTwo(e.target.value)} placeholder="e.g. Ayesha"/></label></div></> : <label className="builder-name-field">Your name<input value={customName} onChange={e=>setCustomName(e.target.value)} placeholder="e.g. Danish"/></label>}
             <label>Describe your design<textarea rows="2" value={customText} onChange={e=>setCustomText(e.target.value)} placeholder="Tell us your style, colour, size or idea..."/></label>
-            <button className="btn btn-blue full" onClick={()=>{const msg=encodeURIComponent(`Hi RDDS Customized! I want a custom ${customType}. Light colour: ${lightColor}. Name style: ${nameStyle}. Name / wording: ${nameStyle === 'Couple Name' ? `${coupleNameOne || 'Name 1'} & ${coupleNameTwo || 'Name 2'}` : (customName || 'Not provided')}. Design idea: ${customText || 'Please guide me.'}`);window.open(`https://wa.me/?text=${msg}`,'_blank');}}>Customize on WhatsApp <ArrowUpRight size={17}/></button><small className="builder-note">Your design brief opens in WhatsApp — no complicated steps.</small>
+            <a className="btn btn-blue full" href="/contact">Send a design inquiry <ArrowUpRight size={17}/></a><small className="builder-note">Send your design requirements through our website contact page.</small>
           </div>
         </div>
       </section>}
@@ -189,7 +189,7 @@ function StoreHome() {
         <div className="contact-form-grid">
           <label>Full name<input required minLength="2" maxLength="100" autoComplete="name" value={contactForm.name} onChange={e=>updateContact('name',e.target.value)} placeholder="Your name"/></label>
           <label>Email address<input required type="email" maxLength="254" autoComplete="email" value={contactForm.email} onChange={e=>updateContact('email',e.target.value)} placeholder="you@example.com"/></label>
-          <label>Phone / WhatsApp <span className="contact-optional">(optional)</span><input type="tel" maxLength="30" autoComplete="tel" value={contactForm.phone} onChange={e=>updateContact('phone',e.target.value)} placeholder="03XX XXXXXXX"/></label>
+          <label>Phone <span className="contact-optional">(optional)</span><input type="tel" maxLength="30" autoComplete="tel" value={contactForm.phone} onChange={e=>updateContact('phone',e.target.value)} placeholder="03XX XXXXXXX"/></label>
           <label>Subject<input required minLength="2" maxLength="120" value={contactForm.subject} onChange={e=>updateContact('subject',e.target.value)} placeholder="How can we help?"/></label>
         </div>
         <label>Your message<textarea required minLength="10" maxLength="3000" rows="6" value={contactForm.message} onChange={e=>updateContact('message',e.target.value)} placeholder="Tell us about your question or custom idea..."/></label>
@@ -209,7 +209,7 @@ function StoreHome() {
       <div className="dialog-head"><div><p className="eyebrow">SECURE CHECKOUT</p><h2>Delivery & payment</h2></div><button type="button" onClick={() => setCheckoutOpen(false)} disabled={placingOrder}><X/></button></div>
       <div className="checkout-summary"><span>{cart.length} item(s) · Subtotal {money(total)} · Delivery {money(deliveryFee)}</span><strong>{money(grandTotal)}</strong></div>
       <label>Full name<input required value={customer.name} onChange={e=>updateCustomer('name',e.target.value)} placeholder="Your full name"/></label>
-      <label>Mobile / WhatsApp number<input required type="tel" value={customer.phone} onChange={e=>updateCustomer('phone',e.target.value)} placeholder="03XX XXXXXXX"/></label>
+      <label>Mobile number<input required type="tel" value={customer.phone} onChange={e=>updateCustomer('phone',e.target.value)} placeholder="03XX XXXXXXX"/></label>
       <label>Email (optional)<input type="email" value={customer.email} onChange={e=>updateCustomer('email',e.target.value)} placeholder="you@example.com"/></label>
       <label>City<input required value={customer.city} onChange={e=>updateCustomer('city',e.target.value)} placeholder="Your city"/></label>
       <label>Complete delivery address<textarea required value={customer.address} onChange={e=>updateCustomer('address',e.target.value)} placeholder="House, street, area and nearby landmark"/></label>
