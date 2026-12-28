@@ -6,7 +6,6 @@ import CustomerAccount from './CustomerAccount';
 import LiveChat from './LiveChat';
 import { UserRound } from 'lucide-react';
 import SEO from './SEO';
-import customizedLogo from '../IMG-20261227-WA8524.jpg';
 
 const fallback = [];
 const money = n => `Rs. ${Number(n).toLocaleString('en-PK')}`;
@@ -98,7 +97,7 @@ export default function CategoryPage({category}) {
   };
   return <><SEO path={category.slug === 'shop' ? '/shop' : `/${category.slug}`} /><div className="site-shell category-page">
     <div className="announcement">PERSONALIZED WITH LOVE · DELIVERY ACROSS PAKISTAN</div>
-    <header className="header"><a className="brand" href="/" aria-label="RDDS Customized home"><img className="brand-logo" src={customizedLogo} alt="RDDS Customized"/></a><nav className="nav category-nav"><a href="/">Home</a><a href="/design-your-own">Design Your Own</a></nav><div className="category-header-actions"><button type="button" className="category-account-button" onClick={()=>setAccountOpen(true)} aria-label="Customer account"><UserRound/></button><a className="cart-button category-cart" href="#category-products"><ShoppingBag/> <span>{cart.length}</span></a></div></header>
+    <header className="header"><a className="brand" href="/" aria-label="RDDS Customized home"><img className="brand-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/></a><nav className="nav category-nav"><a href="/">Home</a><a href="/design-your-own">Design Your Own</a></nav><div className="category-header-actions"><button type="button" className="category-account-button" onClick={()=>setAccountOpen(true)} aria-label="Customer account"><UserRound/></button><a className="cart-button category-cart" href="#category-products"><ShoppingBag/> <span>{cart.length}</span></a></div></header>
     <main>
       {selectedProduct ? <ProductDetail product={selectedProduct} onBack={()=>setSelectedProduct(null)} cart={cart} onAdd={add} onRemove={removeCartItem} total={total} money={money} onCheckout={startCheckout}/> : <>
       <section className="category-hero">{category.slug !== 'shop' && <a href="/"><ArrowLeft size={15}/> Back to all products</a>}<p className="eyebrow">EXPLORE OUR COLLECTION</p><div className="category-hero-icon">{category.icon}</div><h1>{category.name}</h1><p>{category.sub}. Discover thoughtful designs made around your ideas.</p></section>
