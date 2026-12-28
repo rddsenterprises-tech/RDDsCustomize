@@ -168,7 +168,7 @@ export default function AdminApp() {
 
   if (!session) return <main className="admin-login-page">
     <form className="admin-login-card" onSubmit={login}>
-      <div className="admin-logo-mark">✦</div>
+      <img className="admin-login-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/>
       <p className="admin-eyebrow">RDDS CUSTOMIZED · CONTROL PANEL</p>
       <h1>Welcome back</h1>
       <p className="login-subtitle">Sign in to manage customer orders and payments.</p>
@@ -183,7 +183,7 @@ export default function AdminApp() {
 
   return <main className="admin-wrap">
     <aside className="admin-sidebar">
-      <a className="admin-brand" href="/"><span className="admin-brand-icon">✦</span><span>RDDS <b>Customized</b><small>ADMINISTRATION</small></span></a>
+      <a className="admin-brand" href="/"><img className="admin-brand-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/><span><small>ADMINISTRATION</small></span></a>
       <p className="sidebar-label">WORKSPACE</p>
       <button className={activeTab==='orders'?'side-link active':'side-link'} onClick={()=>setActiveTab('orders')}><PackageCheck size={18}/> Orders <span>{orders.filter(o=>o.status==='New').length}</span></button>
       <button className={activeTab==='reports'?'side-link active':'side-link'} onClick={()=>setActiveTab('reports')}><FileText size={18}/> Reports</button>
@@ -232,6 +232,6 @@ export default function AdminApp() {
       </div>}
     </section>
 
-    {receiptOrder && <div className="receipt-overlay admin-receipt-overlay"><section className="receipt-modal admin-receipt-modal"><div className="receipt-brand"><span>✦</span><div><b>RDDS CUSTOMIZED</b><small>ORDER RECEIPT</small></div></div><div className="receipt-meta"><div><small>Order number</small><b>{receiptOrder.order_number}</b></div><div><small>Order date</small><b>{new Date(receiptOrder.created_at).toLocaleString('en-PK')}</b></div></div><h3>Customer details</h3><p>{receiptOrder.customer_name}<br/>{receiptOrder.phone}<br/>{receiptOrder.email||''}<br/>{receiptOrder.city}<br/>{receiptOrder.delivery_address}</p><h3>Order items</h3><div className="receipt-items">{(receiptOrder.items||[]).map((item,i)=><div key={i}><span>{item.name} × {item.quantity||1}{(item.size||item.color)&&<small>{[item.size,item.color].filter(Boolean).join(' · ')}</small>}</span><b>{money(Number(item.price)*(item.quantity||1))}</b></div>)}</div><div className="receipt-totals"><div><span>Subtotal</span><b>{money(receiptOrder.subtotal)}</b></div><div><span>Delivery</span><b>{money(receiptOrder.delivery_fee)}</b></div><div className="receipt-grand"><span>Total</span><b>{money(receiptOrder.total)}</b></div></div><div className="receipt-payment">Payment: {receiptOrder.payment_method==='cod'?'Cash on Delivery':receiptOrder.payment_method==='sadapay'?'SadaPay Direct Transfer':'Safepay Online'} · {receiptOrder.payment_status}<br/>Order status: {receiptOrder.status}</div>{receiptOrder.customer_note&&<p>Customer note: {receiptOrder.customer_note}</p>}<div className="receipt-actions"><button className="admin-primary" onClick={printReceipt}>Print receipt</button><button className="refresh-button" onClick={()=>setReceiptOrder(null)}>Close</button></div></section></div>}
+    {receiptOrder && <div className="receipt-overlay admin-receipt-overlay"><section className="receipt-modal admin-receipt-modal"><div className="receipt-brand"><img className="receipt-logo" src="/rdds-customized-logo.svg" alt="RDDS Customized"/><div><b>ORDER RECEIPT</b></div></div><div className="receipt-meta"><div><small>Order number</small><b>{receiptOrder.order_number}</b></div><div><small>Order date</small><b>{new Date(receiptOrder.created_at).toLocaleString('en-PK')}</b></div></div><h3>Customer details</h3><p>{receiptOrder.customer_name}<br/>{receiptOrder.phone}<br/>{receiptOrder.email||''}<br/>{receiptOrder.city}<br/>{receiptOrder.delivery_address}</p><h3>Order items</h3><div className="receipt-items">{(receiptOrder.items||[]).map((item,i)=><div key={i}><span>{item.name} × {item.quantity||1}{(item.size||item.color)&&<small>{[item.size,item.color].filter(Boolean).join(' · ')}</small>}</span><b>{money(Number(item.price)*(item.quantity||1))}</b></div>)}</div><div className="receipt-totals"><div><span>Subtotal</span><b>{money(receiptOrder.subtotal)}</b></div><div><span>Delivery</span><b>{money(receiptOrder.delivery_fee)}</b></div><div className="receipt-grand"><span>Total</span><b>{money(receiptOrder.total)}</b></div></div><div className="receipt-payment">Payment: {receiptOrder.payment_method==='cod'?'Cash on Delivery':receiptOrder.payment_method==='sadapay'?'SadaPay Direct Transfer':'Safepay Online'} · {receiptOrder.payment_status}<br/>Order status: {receiptOrder.status}</div>{receiptOrder.customer_note&&<p>Customer note: {receiptOrder.customer_note}</p>}<div className="receipt-actions"><button className="admin-primary" onClick={printReceipt}>Print receipt</button><button className="refresh-button" onClick={()=>setReceiptOrder(null)}>Close</button></div></section></div>}
   </main>;
 }
