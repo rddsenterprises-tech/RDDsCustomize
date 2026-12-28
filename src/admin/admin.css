@@ -399,3 +399,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#103552 0,transparent 42%),#05
 @media(min-width:651px){
  .pm-form-page{margin-left:auto;margin-right:auto}
 }
+
+/* Canonical RDDS Customized logo across admin login, sidebar and receipts. */
+.admin-login-logo{display:block;width:min(230px,70%);height:auto;max-height:90px;object-fit:contain;margin:0 auto 18px;}
+.admin-brand-logo{display:block;width:150px;max-width:100%;height:auto;max-height:58px;object-fit:contain;}
+.admin-brand>span{display:flex;align-items:center;}
+.admin-brand>span small{margin:0;}
+.admin-receipt-modal .receipt-logo{display:block;width:190px;max-width:48%;height:auto;object-fit:contain;}
